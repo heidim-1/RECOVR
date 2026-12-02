@@ -1,0 +1,81 @@
+<main class="login-wrapper">
+  <a routerLink="/" class="back-button" title="Volver al inicio">
+    <span>← Volver a la Web Pública</span>
+  </a>
+
+  <div class="login-box">
+    <div class="login-icon">
+      <app-brand-mark size="md" color="var(--color-metal)"></app-brand-mark>
+    </div>
+
+    <h1 class="login-headline">ACCESO SANCTUM</h1>
+
+    <div class="client-auth-card animate-fade">
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn" [class.active]="tab === 'LOGIN'" (click)="setTab('LOGIN')">Iniciar Sesión</button>
+        <button type="button" class="sub-tab-btn" [class.active]="tab === 'REGISTER'" (click)="setTab('REGISTER')">Crear Cuenta de Cliente</button>
+      </div>
+
+      @if (tab === 'LOGIN') {
+        <form (ngSubmit)="submitLogin()" class="minimal-login-form" autocomplete="on">
+          <p class="staff-lead">Clientes, terapeutas, recepción y administración ingresan aquí. Cada cuenta ve solo su zona.</p>
+          <div class="input-group">
+            <span class="input-label-tag">[ CORREO ]</span>
+            <input type="email" name="correo" [(ngModel)]="correo" autocomplete="username" required />
+          </div>
+
+          <div class="input-group">
+            <span class="input-label-tag">[ CONTRASEÑA ]</span>
+            <input [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" autocomplete="current-password" required />
+          </div>
+
+          <div class="options-row">
+            <label class="remember">
+              <input type="checkbox" name="showPassword" [(ngModel)]="showPassword" />
+              <span>Mostrar contraseña</span>
+            </label>
+            <a class="forgot" (click)="forgotPassword()">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          @if (error) { <div class="error-msg" role="alert">{{ error }}</div> }
+          @if (infoMessage) { <div class="info-msg">{{ infoMessage }}</div> }
+
+          <button type="submit" class="btn-login" [disabled]="cargando">
+            {{ cargando ? '[ VALIDANDO… ]' : '[ INGRESAR ]' }}
+          </button>
+        </form>
+      }
+
+      @if (tab === 'REGISTER') {
+        <form (ngSubmit)="submitRegister()" class="minimal-login-form" autocomplete="on">
+          <div class="input-group">
+            <span class="input-label-tag">[ NOMBRE Y APELLIDO * ]</span>
+            <input type="text" name="regName" [(ngModel)]="regName" autocomplete="name" required />
+          </div>
+          <div class="input-group">
+            <span class="input-label-tag">[ CORREO ELECTRÓNICO * ]</span>
+            <input type="email" name="regEmail" [(ngModel)]="regEmail" autocomplete="email" required />
+          </div>
+          <div class="input-group">
+            <span class="input-label-tag">[ TELÉFONO CELULAR * ]</span>
+            <input type="tel" name="regPhone" [(ngModel)]="regPhone" autocomplete="tel" required />
+          </div>
+          <div class="input-group">
+            <span class="input-label-tag">[ CONTRASEÑA * ]</span>
+            <input type="password" name="regPassword" [(ngModel)]="regPassword" placeholder="Mínimo 8 caracteres, con letras y números" autocomplete="new-password" required />
+          </div>
+          <div class="input-group">
+            <span class="input-label-tag">[ CONFIRMAR CONTRASEÑA * ]</span>
+            <input type="password" name="regConfirmPassword" [(ngModel)]="regConfirmPassword" autocomplete="new-password" required />
+          </div>
+
+          @if (error) { <div class="error-msg" role="alert">{{ error }}</div> }
+
+          <button type="submit" class="btn-login" [disabled]="cargando">
+            {{ cargando ? '[ CREANDO CUENTA… ]' : '[ CREAR MI CUENTA ]' }}
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</main>
